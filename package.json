@@ -13,7 +13,7 @@
     "dev:client": "vite",
     "build": "npm run build:client && npm run build:server",
     "build:client": "vite build",
-    "build:server": "tsup server/src/index.ts --format esm --out-dir dist-server --clean --sourcemap",
+      "build:server": "tsup server/src/index.ts --format esm --out-dir dist-server --clean --sourcemap",
     "start": "cross-env NODE_ENV=production node dist-server/index.js",
     "db:reset": "tsx server/src/reset.ts",
     "seed": "tsx server/src/reset.ts --keep-users",

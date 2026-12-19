@@ -1,8 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
+import { createRequire } from 'node:module';
+import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
 
-let instance: DatabaseSync | null = null;
+const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite') as typeof import('node:sqlite');
+
+let instance: DatabaseSyncType | null = null;
 
 export function getDataDir(): string {
   return process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.resolve(process.cwd(), 'data');
@@ -256,7 +259,7 @@ CREATE INDEX IF NOT EXISTS idx_order_items_artisan ON order_items(artisan_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token_hash);
 `;
 
-export function getDb(): DatabaseSync {
+export function getDb(): DatabaseSyncType {
   if (instance) return instance;
   const dbPath = getDbPath();
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
@@ -293,7 +296,7 @@ export function nowIso(): string {
   return new Date().toISOString();
 }
 
-export function transaction<T>(fn: (db: DatabaseSync) => T): T {
+export function transaction<T>(fn: (db: DatabaseSyncType) => T): T {
   const db = getDb();
   db.exec('BEGIN IMMEDIATE');
   try {
