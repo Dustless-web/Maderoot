@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: maderoot-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SHOW_DEMO_ACCOUNTS
+        value: "true"
+      - key: DEMO_PASSWORD
+        value: MadeRoot123!
+      - key: ADMIN_EMAIL
+        value: admin@maderoot.test
+      - key: ADMIN_PASSWORD
+        value: MadeRoot123!
+      - key: DATA_DIR
+        value: /app/data
